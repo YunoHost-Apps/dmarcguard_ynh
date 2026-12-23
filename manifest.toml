@@ -6,7 +6,7 @@ id = "dmarcguard"
 name = "DMARCguard"
 description.en = "Self-hosted DMARC report parser with dashboard and IMAP ingestion."
 description.fr = "Parseur DMARC auto-heberge avec dashboard et ingestion IMAP."
-version = "1.7.2~ynh1"
+version = "1.8.0~ynh1"
 maintainers = ["rungeard"]
 
 [upstream]
@@ -47,6 +47,8 @@ ram.runtime = "150M"
     ask.fr = "Port IMAP"
     type = "number"
     default = 993
+    min = 1
+    max = 65535
 
     [install.imap_username]
     ask.en = "IMAP username"
@@ -75,10 +77,10 @@ ram.runtime = "150M"
     in_subdir = false
     rename = "parse-dmarc.tar.gz"
 
-    amd64.url = "https://github.com/dmarcguardhq/parse-dmarc/releases/download/v1.7.2/parse-dmarc_linux_amd64.tar.gz"
-    amd64.sha256 = "816e56ba1d930ac59443f45e886feda13daac49b3523563a53bdc1ecf0c99d6f"
-    arm64.url = "https://github.com/dmarcguardhq/parse-dmarc/releases/download/v1.7.2/parse-dmarc_linux_arm64.tar.gz"
-    arm64.sha256 = "b7ce59e99a97d46af85942b138c3285aeaf846a1bb62b17f0728eb4e9223fcee"
+    amd64.url = "https://github.com/dmarcguardhq/parse-dmarc/releases/download/v1.8.0/parse-dmarc_linux_amd64.tar.gz"
+    amd64.sha256 = "e0aa4ac1e26113570c24d03f42b6d585b13a41d8bf7e594a33b189ea1793a6e6"
+    arm64.url = "https://github.com/dmarcguardhq/parse-dmarc/releases/download/v1.8.0/parse-dmarc_linux_arm64.tar.gz"
+    arm64.sha256 = "5164f25c3345b5eee05dbafd34f2462cf88bf00f26574291d2e0dbc2d9416d6d"
     autoupdate.strategy = "latest_github_release"
     autoupdate.asset.amd64 = "^(parse-dmarc|dmarcguard)_linux_amd64.tar.gz$"
     autoupdate.asset.arm64 = "^(parse-dmarc|dmarcguard)_linux_arm64.tar.gz$"
